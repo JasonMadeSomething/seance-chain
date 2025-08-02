@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -16,50 +17,52 @@
 @plugin "daisyui/theme" {
   name: "light";
 
-  --color-primary: #93bbfb;
-  --color-primary-content: #212638;
-  --color-secondary: #dae8ff;
-  --color-secondary-content: #212638;
-  --color-accent: #93bbfb;
-  --color-accent-content: #212638;
-  --color-neutral: #212638;
+  /* Haunted lo-fi 80's vibe - light theme with improved contrast */
+  --color-primary: #cc00cc; /* Darker magenta for better contrast */
+  --color-primary-content: #ffffff; /* White text for better contrast */
+  --color-secondary: #006699; /* Much darker teal for better contrast */
+  --color-secondary-content: #ffffff; /* White text for better contrast */
+  --color-accent: #7700cc; /* Darker purple for better contrast */
+  --color-accent-content: #ffffff;
+  --color-neutral: #1a1a2e; /* Dark blue */
   --color-neutral-content: #ffffff;
-  --color-base-100: #ffffff;
-  --color-base-200: #f4f8ff;
-  --color-base-300: #dae8ff;
-  --color-base-content: #212638;
-  --color-info: #93bbfb;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  --color-base-100: #e6e6fa; /* Lavender mist */
+  --color-base-200: #d8d8eb; /* Light lavender */
+  --color-base-300: #c0c0dd; /* Darker lavender */
+  --color-base-content: #1a1a2e; /* Dark blue */
+  --color-info: #0099cc; /* Darker cyan for better contrast */
+  --color-success: #00cc66; /* Darker green for better contrast */
+  --color-warning: #cc9900; /* Darker amber for better contrast */
+  --color-error: #cc3366; /* Darker pink for better contrast */
 
-  --radius-field: 9999rem;
-  --radius-box: 1rem;
+  --radius-field: 0.25rem; /* More boxy, retro feel */
+  --radius-box: 0.25rem; /* More boxy, retro feel */
   --tt-tailw: 6px;
 }
 
 @plugin "daisyui/theme" {
   name: "dark";
 
-  --color-primary: #212638;
-  --color-primary-content: #f9fbff;
-  --color-secondary: #323f61;
-  --color-secondary-content: #f9fbff;
-  --color-accent: #4969a6;
-  --color-accent-content: #f9fbff;
-  --color-neutral: #f9fbff;
-  --color-neutral-content: #385183;
-  --color-base-100: #385183;
-  --color-base-200: #2a3655;
-  --color-base-300: #212638;
-  --color-base-content: #f9fbff;
-  --color-info: #385183;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  /* Haunted lo-fi 80's vibe - dark theme */
+  --color-primary: #ff00ff; /* Neon magenta */
+  --color-primary-content: #000000;
+  --color-secondary: #00ffff; /* Neon cyan */
+  --color-secondary-content: #000000;
+  --color-accent: #9933ff; /* Purple */
+  --color-accent-content: #ffffff;
+  --color-neutral: #ffffff;
+  --color-neutral-content: #1a1a2e;
+  --color-base-100: #1a1a2e; /* Dark blue-purple */
+  --color-base-200: #16162b; /* Darker blue-purple */
+  --color-base-300: #0d0d1a; /* Almost black blue */
+  --color-base-content: #e6e6fa; /* Lavender mist */
+  --color-info: #00ffff; /* Cyan */
+  --color-success: #00ff99; /* Neon green */
+  --color-warning: #ffcc00; /* Amber */
+  --color-error: #ff3366; /* Hot pink */
 
-  --radius-field: 9999rem;
-  --radius-box: 1rem;
+  --radius-field: 0.25rem; /* More boxy, retro feel */
+  --radius-box: 0.25rem; /* More boxy, retro feel */
 
   --tt-tailw: 6px;
   --tt-bg: var(--color-primary);
@@ -88,6 +91,112 @@
 
   body {
     min-height: 100vh;
+    font-family: 'VT323', 'Courier New', monospace;
+    position: relative;
+  }
+  
+  /* Add scanline effect to the entire app */
+  body::before {
+    content: "";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      transparent 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    z-index: 9999;
+    opacity: 0.7;
+    animation: scanline 10s linear infinite;
+  }
+  
+  /* Enhanced scanlines for dark theme */
+  [data-theme="dark"] body::before {
+    background: repeating-linear-gradient(
+      transparent 0px,
+      rgba(255, 255, 255, 0.15) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    opacity: 0.5;
+  }
+  
+  /* Add CRT flicker effect */
+  body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.3) 90%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+    z-index: 9998;
+    opacity: 0.7;
+    animation: flicker 0.3s infinite alternate;
+  }
+  
+  /* Enhanced CRT effect for dark theme */
+  [data-theme="dark"] body::after {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.5) 80%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+    opacity: 0.8;
+    animation: flicker-dark 0.2s infinite alternate;
+  }
+  
+  /* Scanline animation */
+  @keyframes scanline {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 0 100%;
+    }
+  }
+  
+  /* CRT flicker animation */
+  @keyframes flicker {
+    0% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 0.8;
+    }
+  }
+  
+  /* Dark theme CRT flicker animation - more pronounced */
+  @keyframes flicker-dark {
+    0% {
+      opacity: 0.7;
+    }
+    25% {
+      opacity: 0.75;
+    }
+    50% {
+      opacity: 0.8;
+    }
+    75% {
+      opacity: 0.85;
+    }
+    100% {
+      opacity: 0.9;
+    }
   }
 
   h1,
@@ -106,10 +215,36 @@
 
 .btn {
   @apply shadow-md;
+  text-transform: uppercase;
+  font-family: 'VT323', monospace;
+  letter-spacing: 1px;
+  border: 2px solid;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  animation: glitch 0.3s linear infinite;
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+  box-shadow: 0 0 15px var(--color-primary);
+  border-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.btn.btn-primary {
+  box-shadow: 0 0 8px var(--color-primary);
+  text-shadow: 0 0 5px var(--color-primary);
+}
+
+.btn.btn-secondary {
+  box-shadow: 0 0 8px var(--color-secondary);
+  text-shadow: 0 0 5px var(--color-secondary);
 }
 
 .btn.btn-ghost {
   @apply shadow-none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .link {
@@ -118,4 +253,124 @@
 
 .link:hover {
   opacity: 80%;
+  text-shadow: 0 0 5px var(--color-primary);
+}
+
+/* Glitch animation */
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 var(--color-primary), -0.05em -0.025em 0 var(--color-secondary);
+  }
+  14% {
+    text-shadow: 0.05em 0 0 var(--color-primary), -0.05em -0.025em 0 var(--color-secondary);
+  }
+  15% {
+    text-shadow: -0.05em -0.025em 0 var(--color-primary), 0.025em 0.025em 0 var(--color-secondary);
+  }
+  49% {
+    text-shadow: -0.05em -0.025em 0 var(--color-primary), 0.025em 0.025em 0 var(--color-secondary);
+  }
+  50% {
+    text-shadow: 0.025em 0.05em 0 var(--color-primary), 0.05em 0 0 var(--color-secondary);
+  }
+  99% {
+    text-shadow: 0.025em 0.05em 0 var(--color-primary), 0.05em 0 0 var(--color-secondary);
+  }
+  100% {
+    text-shadow: -0.025em 0 0 var(--color-primary), -0.025em -0.025em 0 var(--color-secondary);
+  }
+}
+
+/* VHS text distortion effect */
+@keyframes vhs-distortion {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  2% {
+    clip-path: inset(10% 0 10% 0);
+    transform: translate(-2px, 2px);
+  }
+  4% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  6% {
+    clip-path: inset(0 10% 0 10%);
+    transform: translate(2px, -2px);
+  }
+  8% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  10% {
+    clip-path: inset(5% 0 5% 0);
+    transform: translate(-1px, 1px);
+  }
+  12% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+}
+
+/* VHS text effect */
+.vhs-text {
+  position: relative;
+  color: var(--color-primary-content);
+  text-shadow: 2px 2px 0 var(--color-primary), -2px -2px 0 var(--color-secondary);
+  animation: vhs-distortion 8s infinite;
+  letter-spacing: 0.1em;
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+}
+
+/* Glitch text effect */
+.glitch-text {
+  position: relative;
+  color: var(--color-primary-content);
+  animation: glitch 3s infinite;
+  font-family: 'VT323', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* Retro card styling */
+.card {
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary), inset 0 0 5px var(--color-primary);
+}
+
+/* Heading styles */
+h1, h2, h3, h4 {
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+h1 {
+  text-shadow: 0.05em 0.05em 0 var(--color-primary), -0.05em -0.05em 0 var(--color-secondary);
+}
+
+/* Input field styling */
+input, textarea, select {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+  font-family: 'VT323', monospace;
+}
+
+/* Fix input text visibility on dark theme */
+[data-theme="dark"] input, 
+[data-theme="dark"] textarea, 
+[data-theme="dark"] select {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  color: #ffffff !important; /* White text for dark theme */
+}
+
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 8px var(--color-primary) !important;
+  border: 1px solid var(--color-primary) !important;
 }
