@@ -1,21 +1,31 @@
-# 🏗 Scaffold-ETH 2
+# 🔮 Seance Chain
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+> **⚠️ STABILITY DISCLAIMER:** This project is currently in active development and is not yet considered stable. You may encounter bugs, incomplete features, or unexpected behavior. Use at your own risk in non-production environments only.
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+🧪 A blockchain-based application for conducting virtual seances and ouija board sessions. Connect with the spirit world through decentralized technology and preserve messages from beyond on the blockchain.
 
 ⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+*This project is built on top of Scaffold-ETH 2, an open-source toolkit for building decentralized applications (dapps) on the Ethereum blockchain.*
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+## 🌟 Features
+
+- 👻 **Virtual Seances**: Create and participate in blockchain-powered seance sessions
+- 🎮 **Ouija Board Interface**: Interact with a virtual ouija board to receive messages from the beyond
+- 🔄 **Message Fragments**: Collect and combine message fragments from multiple participants
+- 🖼️ **NFT Minting**: Preserve memorable seance sessions as NFTs on the blockchain
+- 🔐 **Wallet Integration**: Connect with various wallet providers to participate in sessions
+
+## ⚠️ Project Status
+
+Seance Chain is currently in **ALPHA** development stage. The following limitations apply:
+
+- Some features may be incomplete or behave unexpectedly
+- Smart contracts have not undergone professional security audits
+- The UI may contain bugs or usability issues
+- Data persistence is not guaranteed between updates
+
+We're actively working on improving stability and adding new features. Your feedback and bug reports are valuable to us!
 
 ## Requirements
 
@@ -27,12 +37,12 @@ Before you begin, you need to install the following tools:
 
 ## Quickstart
 
-To get started with Scaffold-ETH 2, follow the steps below:
+To get started with Seance Chain, follow the steps below:
 
-1. Install dependencies if it was skipped in CLI:
+1. Install dependencies:
 
 ```
-cd my-dapp-example
+cd seance-chain
 yarn install
 ```
 
@@ -42,39 +52,53 @@ yarn install
 yarn chain
 ```
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/hardhat/hardhat.config.ts`.
+This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development.
 
-3. On a second terminal, deploy the test contract:
+3. On a second terminal, deploy the Ouija Board contracts:
 
 ```
 yarn deploy
 ```
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+This command deploys the Ouija Board smart contracts to the local network. The contracts are located in `packages/hardhat/contracts` and manage the seance sessions, message fragments, and NFT minting functionality.
 
-4. On a third terminal, start your NextJS app:
+4. On a third terminal, start the NextJS app:
 
 ```
 yarn start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+Visit the app on: `http://localhost:3000`. You can start a new seance session, join existing ones, or view past sessions that have been finalized.
 
-Run smart contract test with `yarn hardhat:test`
+## Project Structure
 
-- Edit your smart contracts in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
+- **Smart Contracts**: Located in `packages/hardhat/contracts`
+  - `OuijaContract.sol`: Main contract for managing seance sessions
+  - `OuijaNFT.sol`: NFT contract for minting memorable sessions
 
+- **Frontend**: Located in `packages/nextjs`
+  - `/app/games/ouija`: Main ouija board interface
+  - `/app/games/ouija/ritual/[ouijaId]`: Active seance session page
+  - `/app/games/ouija/finalized/[ouijaId]`: Completed seance session page
 
-## Documentation
+## Testing
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
+Run smart contract tests with:
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+```
+yarn hardhat:test
+```
 
-## Contributing to Scaffold-ETH 2
+## Contributing
 
-We welcome contributions to Scaffold-ETH 2!
+We welcome contributions to Seance Chain! Please note the project's alpha status and expect frequent changes to the codebase.
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
